@@ -1,0 +1,13 @@
+---
+import { getOgImage } from "astro-og-images";
+import { Card } from "./card";
+
+const image = await getOgImage({
+  template: Card,
+  props: { title: "Hello OG" },
+  path: "hello",
+  fonts: [{ name: "Inter", path: "./public/fonts/Inter-Bold.ttf", weight: 700 }],
+});
+---
+
+<meta property="og:image" content={new URL(image.src, Astro.site)} />

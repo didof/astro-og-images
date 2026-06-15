@@ -1,0 +1,30 @@
+---
+import { getOgImage, type GetOgImageOptions } from "astro-og-images";
+
+interface Props extends GetOgImageOptions<Record<string, unknown>> {
+  alt?: string;
+  class?: string;
+  loading?: "eager" | "lazy";
+  decoding?: "async" | "auto" | "sync";
+}
+
+const {
+  alt = "",
+  class: className,
+  loading = "lazy",
+  decoding = "async",
+  ...options
+} = Astro.props;
+
+const image = await getOgImage(options);
+---
+
+<img
+  src={image.src}
+  width={image.width}
+  height={image.height}
+  alt={alt}
+  class={className}
+  loading={loading}
+  decoding={decoding}
+/>

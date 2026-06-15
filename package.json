@@ -1,0 +1,66 @@
+{
+  "name": "astro-og-images",
+  "version": "0.1.0",
+  "description": "Generate static Open Graph images from code-owned templates during Astro builds.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Francesco Di Donato",
+  "homepage": "https://github.com/didof/astro-og-images#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/didof/astro-og-images.git"
+  },
+  "bugs": {
+    "url": "https://github.com/didof/astro-og-images/issues"
+  },
+  "keywords": [
+    "astro",
+    "open-graph",
+    "og-image",
+    "social-image",
+    "satori",
+    "resvg"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "files": [
+    "dist",
+    "src/OgImage.astro",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./component": "./src/OgImage.astro",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.26.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.2"
+  },
+  "peerDependencies": {
+    "astro": ">=4.0.0 <6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "25.6.0",
+    "@types/react": "^19.2.14",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
